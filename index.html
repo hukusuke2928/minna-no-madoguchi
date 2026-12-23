@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
+<meta name="description" content="みんなの窓口 — ジャンルにこだわらず、お得なサービスや便利なものを紹介する窓口です。住まい・暮らし、スマホ・通信、旅行・おでかけ、美容・健康、金融・融資、ペット、保険。" />
+<meta property="og:title" content="みんなの窓口" />
+<meta property="og:description" content="ジャンル不問！お得なサービスをご紹介する、みんなの窓口です。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:," />
+<title>みんなの窓口｜ジャンル不問のお得情報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff;
+  --bg-alt:#f5f7f9;
+  --surface:#ffffff;
+  --ink:#1f2a37;
+  --ink-2:#4b5a6a;
+  --ink-3:#8494a5;
+  --line:#dde4ea;
+  --line-strong:#c3cedb;
+  --navy:#1d3f66;
+  --navy-dark:#16314f;
+  --cta:#d8442a;
+  --cta-dark:#bc3720;
+  --cta-soft:#fdf0ec;
+  --accent-soft:#eaf1f8;
+  --ok:#17714f;
+  --ok-soft:#e7f3ee;
+  --note-bg:#fbf7ea;
+  --shadow-card:0 1px 3px rgba(29,63,102,.07);
+  --shadow-cta:0 2px 8px rgba(216,68,42,.28);
+  --radius:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+  font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+img,svg{display:block}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 48px);margin-inline:auto}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+h1,h2,h3{line-height:1.5;margin:0;font-weight:700}
+p{margin:0}
+::selection{background:var(--navy);color:#fff}
+
+/* ---------- Buttons : pill, one colour, one shadow style ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:0 32px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  font-family:inherit;font-size:15.5px;font-weight:700;letter-spacing:.02em;
+  text-decoration:none;white-space:nowrap;text-align:center;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.btn .arr{font-weight:400;font-size:17px;line-height:1;flex:none}
+.btn-primary{background:var(--cta);color:#fff;box-shadow:var(--shadow-cta)}
+.btn-primary:hover{background:var(--cta-dark)}
+.btn-sub{background:var(--surface);color:var(--navy);border-color:var(--line-strong)}
+.btn-sub:hover{border-color:var(--navy);background:var(--accent-soft)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn-sm{min-height:42px;padding:0 22px;font-size:14px}
+
+/* card CTA — exactly one per card, full width pill */
+.card-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:48px;padding:0 20px;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.02em;
+  border:1px solid transparent;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.card-btn .arr{font-size:16px;line-height:1;flex:none}
+.card-btn.primary{background:var(--cta);color:#fff;box-shadow:var(--shadow-cta)}
+.card-btn.primary:hover{background:var(--cta-dark)}
+.card-btn.secondary{background:var(--surface);color:var(--navy);border-color:var(--line-strong)}
+.card-btn.secondary:hover{border-color:var(--navy);background:var(--accent-soft)}
+
+/* ---------- PR strip ---------- */
+.pr-strip{background:var(--bg-alt);border-bottom:1px solid var(--line)}
+.pr-strip p{
+  font-size:11.5px;color:var(--ink-2);line-height:1.6;
+  padding:7px 0;text-align:center;letter-spacing:.02em;
+}
+.pr-strip b{color:var(--navy);font-weight:700}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-name{font-weight:700;font-size:18px;letter-spacing:.04em;line-height:1.2;color:var(--ink)}
+.brand-sub{font-size:9.5px;font-weight:500;letter-spacing:.18em;color:var(--ink-3);line-height:1.3}
+.main-nav{display:flex;gap:2px;margin-left:auto}
+.main-nav a{
+  display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:6px;
+  font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;
+  transition:background .15s ease,color .15s ease;
+}
+.main-nav a:hover{background:var(--bg-alt);color:var(--navy)}
+.header-cta{margin-left:16px;flex:none}
+.burger{
+  display:none;margin-left:auto;width:44px;height:44px;border-radius:8px;flex:none;
+  border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;
+  align-items:center;justify-content:center;color:var(--ink);
+}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:8px 0 12px}
+.mobile-nav.open{display:block}
+.mobile-nav a{
+  display:flex;align-items:center;justify-content:space-between;min-height:48px;
+  padding:0 4px;font-weight:500;font-size:15px;color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--line);
+}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav a span{color:var(--ink-3)}
+@media (max-width:920px){
+  .main-nav,.header-cta{display:none}
+  .burger{display:inline-flex}
+}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero-in{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;
+  padding:56px 0 48px;
+}
+.hero h1{
+  font-size:clamp(29px,4.2vw,42px);line-height:1.45;letter-spacing:.01em;
+}
+.hero h1 .hl{
+  background:linear-gradient(transparent 68%,#fde3ae 68%,#fde3ae 96%,transparent 96%);
+  padding:0 2px;
+}
+.hero-lead{margin-top:16px;font-size:16px;color:var(--ink-2);max-width:32em;line-height:1.85}
+.hero-visual{max-width:420px;width:100%;margin-left:auto}
+.shop-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-card);
+  padding:32px 24px 24px;text-align:center;
+}
+.shop-card .mascot{width:min(264px,70%);margin-inline:auto}
+.shop-name{margin-top:16px;font-weight:700;font-size:20px;letter-spacing:.05em}
+.shop-free{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:left;
+}
+.shop-free span{font-size:13px;color:var(--ink-2);font-weight:500}
+.shop-free b{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap}
+.shop-free b small{font-size:13px;font-weight:500;color:var(--ink-2);margin-left:2px}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:32px;padding:40px 0 40px}
+  .hero-visual{margin-inline:auto}
+}
+
+
+/* ---------- Sections ---------- */
+section[id],footer[id]{scroll-margin-top:80px}
+.section{padding:64px 0}
+.section.alt{background:var(--bg-alt);border-block:1px solid var(--line)}
+.sec-head{max-width:640px;margin-bottom:32px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(23px,3vw,28px);letter-spacing:.02em}
+.sec-head h2::after{
+  content:"";display:block;width:40px;height:3px;background:var(--cta);
+  border-radius:2px;margin-top:12px;
+}
+.sec-head.center h2::after{margin-inline:auto}
+.sec-head p{margin-top:12px;color:var(--ink-2);font-size:15px;line-height:1.85}
+@media (max-width:560px){.section{padding:48px 0}.sec-head{margin-bottom:24px}}
+
+/* ---------- Steps (always 3 across) ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-card);
+  padding:24px 20px 20px;text-align:center;
+}
+.step-num{
+  margin-inline:auto;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:700;font-size:18px;
+}
+.step .ic{
+  display:inline-flex;align-items:center;justify-content:center;margin-top:16px;
+  width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--navy);
+}
+.step h3{margin-top:12px;font-size:16.5px}
+.step p{margin-top:6px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+@media (max-width:560px){
+  .steps{gap:8px}
+  .step{padding:16px 8px 14px}
+  .step-num{width:32px;height:32px;font-size:15px}
+  .step .ic{width:38px;height:38px;margin-top:12px}
+  .step .ic svg{width:19px;height:19px}
+  .step h3{font-size:12.5px;margin-top:8px;white-space:nowrap;letter-spacing:-.02em}
+  .step p{font-size:11px;line-height:1.65;margin-top:4px}
+}
+
+/* ---------- Corners ---------- */
+.corner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (min-width:961px){.corner-grid .corner:last-child{grid-column:2}}
+@media (max-width:960px){.corner-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.corner-grid{grid-template-columns:1fr}}
+.corner{
+  display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);
+  padding:24px;
+}
+.corner-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.corner .ic{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--navy);
+}
+.status{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  border-radius:999px;padding:4px 12px;
+}
+.status i{width:7px;height:7px;border-radius:50%;flex:none}
+.status.open{background:var(--ok-soft);color:var(--ok)}
+.status.open i{background:var(--ok)}
+.status.soon{background:var(--bg-alt);color:var(--ink-3);border:1px solid var(--line)}
+.status.soon i{background:var(--ink-3)}
+.corner h3{margin-top:16px;font-size:17.5px}
+.corner .desc{margin-top:6px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.merits{list-style:none;margin:16px 0 24px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.merits li{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2);line-height:1.6}
+.merits .chk{color:var(--ok);flex:none;font-size:13px;line-height:1.6}
+.corner .card-btn{margin-top:auto}
+
+/* ---------- Picks ---------- */
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.pick-grid{grid-template-columns:1fr}}
+.pick{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-card);padding:24px;
+  display:flex;flex-direction:column;
+}
+.pick-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pick-head .pr{
+  font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-2);
+  border:1px solid var(--line-strong);border-radius:4px;padding:2px 8px;
+}
+.pick-head .corner-name{font-size:12.5px;font-weight:700;color:var(--navy)}
+.pick-head time{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.pick h3{margin-top:14px;font-size:19px;line-height:1.55}
+.pick > p{margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.8}
+.pick ul{list-style:none;margin:14px 0 24px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.pick li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.pick li .chk{color:var(--ok);flex:none;font-size:13.5px;line-height:1.6}
+.pick .card-btn{margin-top:auto}
+
+/* ---------- Promises ---------- */
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.promise-grid{grid-template-columns:1fr}}
+.promise{
+  display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-card);padding:24px;
+}
+.promise .ic{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--navy);
+}
+.promise h3{font-size:15.5px}
+.promise p{margin-top:4px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.faq + .faq{border-top:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;
+  min-height:56px;padding:14px 20px;font-weight:700;font-size:15px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--navy);
+  font-weight:700;font-size:13px;
+}
+.faq summary .chev{margin-left:auto;flex:none;color:var(--ink-3);transition:transform .2s ease}
+.faq[open ] summary .chev{transform:rotate(180deg)}
+.faq .a{padding:0 20px 18px 58px;font-size:14px;color:var(--ink-2);line-height:1.85}
+@media (max-width:560px){.faq .a{padding-left:20px}}
+
+/* ---------- Footnotes ---------- */
+.footnotes{max-width:760px;margin:40px auto 0;font-size:11.5px;color:var(--ink-3);line-height:1.8}
+.footnotes li{margin-top:2px}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:var(--navy);color:#fff;border-radius:var(--radius);
+  padding:40px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;
+}
+.cta-band .mascot-sm{width:88px;flex:none}
+.cta-band h2{font-size:clamp(20px,2.8vw,25px)}
+.cta-band p{margin-top:6px;font-size:14px;color:rgba(255,255,255,.85);line-height:1.8}
+.cta-band .btn{background:#fff;color:var(--navy-dark);box-shadow:none}
+.cta-band .btn:hover{background:var(--accent-soft)}
+@media (max-width:820px){
+  .cta-band{grid-template-columns:1fr;text-align:center;padding:32px 24px;justify-items:center}
+  .cta-band .btn{width:100%;max-width:340px}
+}
+
+/* ---------- Footer ---------- */
+.site-footer{border-top:1px solid var(--line);background:var(--bg-alt);padding:40px 0 32px;margin-top:64px}
+.footer-in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+.footer-brand{max-width:320px}
+.footer-brand p{margin-top:10px;font-size:13px;color:var(--ink-2);line-height:1.75}
+.footer-brand .op{font-size:12px;color:var(--ink-3)}
+.footer-nav{display:flex;gap:48px;flex-wrap:wrap}
+.footer-nav h4{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;color:var(--ink-3);font-weight:700}
+.footer-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.footer-nav a{display:inline-flex;align-items:center;min-height:34px;font-size:13.5px;color:var(--ink-2);text-decoration:none}
+.footer-nav a:hover{color:var(--navy);text-decoration:underline}
+.pr-note{
+  margin-top:32px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);
+  padding:14px 18px;font-size:12px;color:var(--ink-2);line-height:1.8;
+}
+.copyright{margin-top:18px;font-size:12px;color:var(--ink-3);text-align:center}
+
+/* ---------- Corner summary pages ---------- */
+.corner-page{padding:40px 0 8px}
+.cp-back{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;
+  background:none;border:0;padding:0;cursor:pointer;font-family:inherit;
+}
+.cp-back:hover{text-decoration:underline}
+.cp-head{display:flex;gap:16px;align-items:center;margin-top:8px}
+.cp-head .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--navy)}
+.cp-head h2{font-size:clamp(22px,3vw,27px)}
+.cp-head .status{margin-top:6px}
+.cp-lead{margin-top:16px;font-size:15.5px;color:var(--ink-2);line-height:1.9;max-width:44em}
+.cp-sec{margin-top:32px}
+.cp-sec h3{font-size:17px}
+.cp-sec h3::after{content:"";display:block;width:32px;height:3px;background:var(--cta);border-radius:2px;margin-top:8px}
+.cp-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.cp-list li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.cp-list .chk{color:var(--ok);flex:none;font-size:14.5px;line-height:1.7}
+.cp-empty{
+  margin-top:14px;border:1px dashed var(--line-strong);border-radius:var(--radius);
+  padding:18px 20px;font-size:14px;color:var(--ink-2);line-height:1.85;background:var(--bg-alt);
+}
+.cp-note{
+  margin-top:28px;background:var(--note-bg);border-radius:var(--radius);padding:14px 18px;
+  font-size:13px;color:var(--ink-2);line-height:1.8;
+}
+.cp-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.cp-actions .btn{width:100%}}
+</style>
+<meta property="og:url" content="https://hukusuke2928.github.io/minna-no-madoguchi/" />
+<meta property="og:image" content="https://hukusuke2928.github.io/minna-no-madoguchi/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="みんなの窓口" />
+<meta name="twitter:description" content="ジャンル不問！お得なサービスをご紹介する、みんなの窓口です。" />
+<meta name="twitter:image" content="https://hukusuke2928.github.io/minna-no-madoguchi/og.png" />
+</head>
+<body>
+
+<!-- ======== PR strip ======== -->
+<div class="pr-strip">
+  <div class="wrap">
+    <p><b>PR</b>　本ページにはアフィリエイト広告が含まれます。料金・条件は各公式ページの最新表示をご確認ください。</p>
+  </div>
+</div>
+
+<!-- ======== Header ======== -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="みんなの窓口 トップへ">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M6 10h52l-3.2 10H9.2L6 10z" fill="#d8442a"/>
+        <path d="M14.5 10h7l-1 10h-5.4L14.5 10zm14 0h7l-.4 10h-6.2l-.4-10zm14 0h7l.6 10h-5.4l-1-10z" fill="#fff"/>
+        <rect x="10" y="22" width="44" height="34" rx="7" fill="#2b6cb0"/>
+        <rect x="16" y="28" width="32" height="22" rx="4" fill="#cfe3f5"/>
+        <circle cx="26.5" cy="37" r="2.6" fill="#16314f"/>
+        <circle cx="37.5" cy="37" r="2.6" fill="#16314f"/>
+        <path d="M27 43.5c1.6 1.8 3.4 2.6 5 2.6s3.4-.8 5-2.6" stroke="#16314f" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <circle cx="21.5" cy="41.5" r="2.4" fill="#f2a49a"/>
+        <circle cx="42.5" cy="41.5" r="2.4" fill="#f2a49a"/>
+      </svg>
+      <span>
+        <span class="brand-name">みんなの窓口</span><br />
+        <span class="brand-sub">MINNA NO MADOGUCHI</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="メインメニュー">
+      <a href="#corners">コーナー一覧</a>
+      <a href="#how">使い方</a>
+      <a href="#picks">おすすめ</a>
+      <a href="#promise">窓口の約束</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#corners">コーナーを見る<span class="arr" aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileNav">
+      <svg id="burgerOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg id="burgerClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="wrap">
+    <nav class="mobile-nav" id="mobileNav" aria-label="モバイルメニュー">
+      <a href="#corners">コーナー一覧 <span>›</span></a>
+      <a href="#how">使い方 <span>›</span></a>
+      <a href="#picks">おすすめ <span>›</span></a>
+      <a href="#promise">窓口の約束 <span>›</span></a>
+      <a href="#faq">よくある質問 <span>›</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ======== Hero ======== -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1>「知らなかった！」を<br />なくす、<span class="hl">みんなの窓口</span>。</h1>
+        <p class="hero-lead">住まい、スマホ、旅行、美容、お金、ペット、保険…。<br />ジャンルにこだわらず、お得なサービスや便利なものを集めて紹介する窓口です。</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="shop-card">
+          <svg class="mascot" viewBox="0 0 320 300" role="img" aria-label="青い窓のキャラクターがいる、みんなの窓口のお店">
+            <ellipse cx="160" cy="282" rx="105" ry="10" fill="#16314f" opacity=".08"/>
+            <path d="M38 26h244l-13 44H51L38 26z" fill="#d8442a"/>
+            <path d="M71 26h26l-3.4 44H77L71 26zm63 0h26l-1.2 44h-23.6L134 26zm63 0h26l1.2 44h-23.6L197 26z" fill="#ffffff"/>
+            <path d="M51 70h218c0 12-9 18-16 12-5 8-16 8-21 0-5 8-16 8-21 0-5 8-16 8-21 0-5 8-16 8-21 0-5 8-16 8-21 0-5 8-16 8-21 0-7 6-14-4-14-12z" fill="#d8442a"/>
+            <path d="M118 70h84v14h-84z" fill="#e8eef4"/>
+            <rect x="66" y="86" width="188" height="158" rx="14" fill="#2b6cb0"/>
+            <rect x="82" y="102" width="156" height="112" rx="8" fill="#cfe3f5"/>
+            <path d="M96 200L196 116h28L124 200z" fill="#ffffff" opacity=".4"/>
+            <circle cx="133" cy="146" r="8.5" fill="#16314f"/>
+            <circle cx="187" cy="146" r="8.5" fill="#16314f"/>
+            <circle cx="136" cy="143" r="2.8" fill="#fff"/>
+            <circle cx="190" cy="143" r="2.8" fill="#fff"/>
+            <path d="M138 172c6.5 8.5 14 12.5 22 12.5s15.5-4 22-12.5" stroke="#16314f" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <circle cx="108" cy="166" r="9" fill="#f2a49a"/>
+            <circle cx="212" cy="166" r="9" fill="#f2a49a"/>
+            <rect x="52" y="244" width="216" height="16" rx="8" fill="#16314f"/>
+            <rect x="86" y="228" width="148" height="18" rx="7" fill="#e8a33d"/>
+            <text x="160" y="242" text-anchor="middle" font-family="'Noto Sans JP',sans-serif" font-weight="700" font-size="13" fill="#16314f" letter-spacing="2">みんなの窓口</text>
+          </svg>
+          <p class="shop-name">みんなの窓口</p>
+          <div class="shop-free">
+            <span>窓口の利用料</span>
+            <b>0<small>円</small></b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== How to use ======== -->
+  <section class="section alt" id="how">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>窓口の使い方</h2>
+        <p>むずかしい手続きはありません。3ステップで、気になるサービスの公式ページまでご案内します。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">1</div>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/></svg></span>
+          <h3>コーナーを選ぶ</h3>
+          <p>住まい・スマホ・旅行など、気になるジャンルのコーナーを選びます。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <h3>内容をチェック</h3>
+          <p>各コーナーのまとめページで、メリットとチェックポイントを確認します。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          <h3>公式ページへ</h3>
+          <p>まとめページの案内から公式ページへ。料金や条件を最終確認して申込みます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Corners ======== -->
+  <section class="section" id="corners">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>コーナー一覧</h2>
+        <p>ジャンルごとに窓口を分けています。気になるコーナーのカードから、それぞれのまとめページへ進めます。</p>
+      </div>
+      <div class="corner-grid" id="cornerGrid"><!-- JSで描画 --></div>
+    </div>
+  </section>
+
+  <!-- ======== Picks ======== -->
+  <section class="section alt" id="picks">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>今週の窓口ピックアップ</h2>
+        <p>いま受付中のコーナーから、まずチェックしてほしい2つです。</p>
+      </div>
+      <div class="pick-grid">
+        <article class="pick">
+          <div class="pick-head">
+            <span class="pr">PR</span>
+            <span class="corner-name">スマホ・通信コーナー</span>
+            <time datetime="2026-12-23">確認：2026年12月23日</time>
+          </div>
+          <h3>スマホ代、毎月いくら払ってる？格安SIMの見直し</h3>
+          <p>大手キャリアのまま何年も同じ料金を払っているなら、一度見直すだけで毎月の固定費が下がることも。年間で見ると、差はけっこう大きくなります。</p>
+          <ul>
+            <li><span class="chk" aria-hidden="true">✓</span><span>今の月額とデータ使用量を先に確認</span></li>
+            <li><span class="chk" aria-hidden="true">✓</span><span>キャンペーンは公式ページの条件をチェック</span></li>
+            <li><span class="chk" aria-hidden="true">✓</span><span>乗り換え手順も公式案内に沿って進められます</span></li>
+          </ul>
+          <button class="card-btn primary" type="button" data-open-corner="sim"><span>スマホ・通信のまとめを見る</span><span class="arr" aria-hidden="true">→</span></button>
+        </article>
+        <article class="pick">
+          <div class="pick-head">
+            <span class="pr">PR</span>
+            <span class="corner-name">住まい・暮らしコーナー</span>
+            <time datetime="2026-12-23">確認：2026年12月23日</time>
+          </div>
+          <h3>毎日の暮らし、もっとラクに。住まいまわりの見直し</h3>
+          <p>ネット回線や電気・ガス、家事をラクにするサービスまで。暮らしの固定費と手間は、まとめて見直すと効果が出やすいところです。</p>
+          <ul>
+            <li><span class="chk" aria-hidden="true">✓</span><span>毎月払っている固定費を先に書き出す</span></li>
+            <li><span class="chk" aria-hidden="true">✓</span><span>対応エリアと契約期間・解約条件をチェック</span></li>
+            <li><span class="chk" aria-hidden="true">✓</span><span>キャンペーンは公式ページの条件を確認</span></li>
+          </ul>
+          <button class="card-btn primary" type="button" data-open-corner="life"><span>住まい・暮らしのまとめを見る</span><span class="arr" aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Promise ======== -->
+  <section class="section" id="promise">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>窓口の約束</h2>
+        <p>安心してのぞいてもらえるように、この3つは必ず守ります。</p>
+      </div>
+      <div class="promise-grid">
+        <article class="promise">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+          <div>
+            <h3>広告は【PR】と明記します</h3>
+            <p>紹介料が発生するリンクには、必ず【PR】表示を付けます。広告かどうか分からない紹介はしません。</p>
+          </div>
+        </article>
+        <article class="promise">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <div>
+            <h3>料金・条件は公式が正解</h3>
+            <p>料金やキャンペーン条件は変わることがあります。申込み前に、必ず公式ページの最新表示で確認してください。</p>
+          </div>
+        </article>
+        <article class="promise">
+          <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <div>
+            <h3>無理なおすすめはしません</h3>
+            <p>合わないと思ったら、無理に申し込む必要はありません。「知らなかった」が1つ減れば、それで十分です。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FAQ ======== -->
+  <section class="section alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>よくある質問</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary><span class="q">Q</span>みんなの窓口って、どんなサイト？
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="a">ジャンルにこだわらず、お得なサービスや便利なものを紹介する窓口です。住まい・暮らし、スマホ・通信、旅行・おでかけ、美容・健康、金融・融資、ペット、保険まで、「これ知らなかった！」が見つかる場所を目指しています。</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span>利用にお金はかかる？
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="a">窓口の利用は無料です。各サービスの料金は、リンク先の公式ページでご確認ください。紹介には広告（アフィリエイト）が含まれ、広告には【PR】と表示します。</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span>申込みや契約はどこでするの？
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="a">すべて各サービスの公式ページで行います。この窓口で個人情報を預かったり、契約を代行したりすることはありません。</p>
+        </details>
+        <details class="faq">
+          <summary><span class="q">Q</span>「準備中」のコーナーはいつ開く？
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="a">紹介できるサービスが決まったコーナーから順に開いていきます。新しいコーナーのお知らせは、Xの「みんなの窓口」アカウントで投稿します。</p>
+        </details>
+      </div>
+      <ol class="footnotes">
+        <li>※1　この窓口では申込みの受付・契約の代行は行いません。料金・キャンペーン等の条件は変更されることがあるため、必ずリンク先の公式ページで最新の表示をご確認ください。</li>
+        <li>※2　掲載内容は2026年12月23日時点で確認した情報をもとにしています。コーナーの追加・変更はXの「みんなの窓口」でお知らせします。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======== CTA ======== -->
+  <section class="wrap">
+    <div class="cta-band">
+      <svg class="mascot-sm" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M6 10h52l-3.2 10H9.2L6 10z" fill="#d8442a"/>
+        <path d="M14.5 10h7l-1 10h-5.4L14.5 10zm14 0h7l-.4 10h-6.2l-.4-10zm14 0h7l.6 10h-5.4l-1-10z" fill="#fff"/>
+        <rect x="10" y="22" width="44" height="34" rx="7" fill="#2b6cb0"/>
+        <rect x="16" y="28" width="32" height="22" rx="4" fill="#cfe3f5"/>
+        <circle cx="26.5" cy="37" r="2.6" fill="#16314f"/>
+        <circle cx="37.5" cy="37" r="2.6" fill="#16314f"/>
+        <path d="M27 43.5c1.6 1.8 3.4 2.6 5 2.6s3.4-.8 5-2.6" stroke="#16314f" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <circle cx="21.5" cy="41.5" r="2.4" fill="#f2a49a"/>
+        <circle cx="42.5" cy="41.5" r="2.4" fill="#f2a49a"/>
+      </svg>
+      <div>
+        <h2>まずは、気になるコーナーからのぞいてみて。</h2>
+        <p>新しいコーナーやお得情報は、Xの「みんなの窓口」でもお知らせしています。</p>
+      </div>
+      <a class="btn" href="#corners">コーナー一覧へ<span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======== Corner summary page (JSで描画) ======== -->
+<div class="corner-page" id="cornerPage" hidden>
+  <div class="wrap">
+    <button class="cp-back" type="button" data-back-corners><span aria-hidden="true">←</span>コーナー一覧へ戻る</button>
+    <div class="cp-head">
+      <span class="ic" id="cpIcon"></span>
+      <div>
+        <h2 id="cpTitle"></h2>
+        <span class="status" id="cpStatus"></span>
+      </div>
+    </div>
+    <p class="cp-lead" id="cpDesc"></p>
+    <div class="cp-sec">
+      <h3>このコーナーでできること</h3>
+      <ul class="cp-list" id="cpMerits"></ul>
+    </div>
+    <div class="cp-sec">
+      <h3>チェックポイント</h3>
+      <ul class="cp-list" id="cpChecks"></ul>
+    </div>
+    <div class="cp-sec">
+      <h3>紹介中のサービス</h3>
+      <p class="cp-empty" id="cpServices"></p>
+    </div>
+    <p class="cp-note" id="cpNote"></p>
+    <div class="cp-actions">
+      <button class="btn btn-primary" type="button" data-back-corners>ほかのコーナーも見る<span class="arr" aria-hidden="true">→</span></button>
+      <a class="btn btn-sub" href="#faq">よくある質問を見る</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ======== Footer ======== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="みんなの窓口 トップへ">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" style="width:34px;height:34px">
+            <path d="M6 10h52l-3.2 10H9.2L6 10z" fill="#d8442a"/>
+            <path d="M14.5 10h7l-1 10h-5.4L14.5 10zm14 0h7l-.4 10h-6.2l-.4-10zm14 0h7l.6 10h-5.4l-1-10z" fill="#fff"/>
+            <rect x="10" y="22" width="44" height="34" rx="7" fill="#2b6cb0"/>
+            <rect x="16" y="28" width="32" height="22" rx="4" fill="#cfe3f5"/>
+            <circle cx="26.5" cy="37" r="2.6" fill="#16314f"/>
+            <circle cx="37.5" cy="37" r="2.6" fill="#16314f"/>
+            <path d="M27 43.5c1.6 1.8 3.4 2.6 5 2.6s3.4-.8 5-2.6" stroke="#16314f" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <circle cx="21.5" cy="41.5" r="2.4" fill="#f2a49a"/>
+            <circle cx="42.5" cy="41.5" r="2.4" fill="#f2a49a"/>
+          </svg>
+          <span class="brand-name" style="font-size:17px">みんなの窓口</span>
+        </a>
+        <p>ジャンルにこだわらず、お得なサービスや便利なものを紹介する窓口です。</p>
+        <p class="op">運営：みんなの窓口 編集部／お問い合わせはXの「みんなの窓口」アカウントの投稿へのリプライでお願いします。</p>
+      </div>
+      <div class="footer-nav">
+        <div>
+          <h4>メニュー</h4>
+          <ul>
+            <li><a href="#corners">コーナー一覧</a></li>
+            <li><a href="#how">使い方</a></li>
+            <li><a href="#picks">おすすめ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ご案内</h4>
+          <ul>
+            <li><a href="#promise">窓口の約束</a></li>
+            <li><a href="#faq">よくある質問</a></li>
+            <li><a href="#top">トップへ戻る</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="pr-note">広告について：当ページにはアフィリエイト広告（PR）が含まれます。リンク先の公式ページで申込みが完了すると、紹介料が発生する場合があります。料金・キャンペーン等の条件は変更されることがあるため、必ず公式ページの最新表示をご確認ください。掲載内容の最終確認：2026年12月23日。</p>
+    <p class="copyright">© 2026 みんなの窓口</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    life: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>',
+    sim: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+    travel: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5c1.5-1.5 1.5-3 .8-3.8-.8-.7-2.3-.7-3.8.8L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+    beauty: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.6-9-9C1.6 8 3.6 4.9 6.8 4.9c2 0 3.9 1.1 5.2 3 1.3-1.9 3.2-3 5.2-3 3.2 0 5.2 3.1 3.8 6.6-2 4.4-9 9-9 9z"/><path d="M3.5 12h4l1.5-3 2.5 6 2-3h7"/></svg>',
+    money: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5l3.5 4.5 3.5-4.5M9 12.5h6M9.5 15.5h5M12 12v5.5"/></svg>',
+    pet: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="10" r="1.7"/><circle cx="9.3" cy="6.2" r="1.7"/><circle cx="14.7" cy="6.2" r="1.7"/><circle cx="18.5" cy="10" r="1.7"/><path d="M12 11.2c2.9 0 5.4 2.4 5.4 4.9 0 1.7-1.3 2.9-3 2.9-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4c-1.7 0-3-1.2-3-2.9 0-2.5 2.5-4.9 5.4-4.9z"/></svg>',
+    insurance: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>'
+  };
+  var CHK = '<span class="chk" aria-hidden="true">✓</span>';
+
+  var CORNERS = [
+    {
+      id:"life", icon:"life", open:true,
+      title:"住まい・暮らし",
+      heading:"住まい・暮らしコーナー",
+      desc:"電気・ガスやネット回線、家事をラクにするサービスなど、暮らしの固定費と手間を見直すコーナーです。",
+      merits:["暮らしの固定費をまとめて見直せる","家事の手間を減らすサービスも案内","契約条件は公式で最終確認"],
+      checks:["毎月払っている固定費の内訳","対応エリアと契約期間・解約条件","キャンペーンの適用条件と期間","お試し後の料金プラン"],
+      note:"このコーナーは受付中です。紹介するサービスは、このまとめページに順次追加していきます。料金・条件は必ず公式ページでご確認ください。"
+    },
+    {
+      id:"sim", icon:"sim", open:true,
+      title:"スマホ・通信",
+      heading:"スマホ・通信コーナー",
+      desc:"格安SIMや光回線など、毎月の通信費を見直すコーナーです。大手のまま何年も同じ料金を払っている人は、要チェック。",
+      merits:["毎月の通信費を見直せる","乗り換えの手順も公式案内で確認","キャンペーン条件は公式で最終確認"],
+      checks:["今の月額料金と、毎月のデータ使用量","乗り換え先の対応エリアと回線の種類","キャンペーンの適用条件と期間","今の端末がそのまま使えるかどうか"],
+      note:"このコーナーは受付中です。紹介するサービスは、このまとめページに順次追加していきます。料金・条件は必ず公式ページでご確認ください。"
+    },
+    {
+      id:"travel", icon:"travel", open:false,
+      title:"旅行・おでかけ",
+      heading:"旅行・おでかけコーナー",
+      desc:"ホテル予約や旅行サービスをお得に使うためのコーナーです。ポイント還元やセールを逃さない案内を目指して準備中。",
+      merits:["セール・クーポン情報をまとめて案内","ポイント還元の高い予約方法を紹介"],
+      checks:["予約サイトごとのポイント還元率","キャンセル条件と期限","クーポンの併用可否"],
+      note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。"
+    },
+    {
+      id:"beauty", icon:"beauty", open:false,
+      title:"美容・健康",
+      heading:"美容・健康コーナー",
+      desc:"スキンケアやサプリ、健康づくりに役立つサービスを、定期購入の条件なども含めて正直に紹介するコーナーです。準備中。",
+      merits:["初回お試しのあるサービスを中心に案内","定期購入の条件もあわせて確認"],
+      checks:["初回価格と2回目以降の料金","定期購入の回数しばりと解約方法","自分に合う成分・内容かどうか"],
+      note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。"
+    },
+    {
+      id:"money", icon:"money", open:false,
+      title:"金融・融資",
+      heading:"金融・融資コーナー",
+      desc:"カードローンなどを、貸金業法に基づく正しい表示で紹介するコーナーです。審査の保証のような表現は使わず、条件を正直に伝えます。準備中。",
+      merits:["金利・返済条件を公式情報で案内","「誰でも借りれる」のような断定はしません"],
+      checks:["金利（実質年率）と返済期間・毎月の返済額","申込条件と必要書類","審査があること（結果の保証はありません）"],
+      note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。借入れは返済計画を立てたうえで、公式ページの条件を必ずご確認ください。"
+    },
+    {
+      id:"pet", icon:"pet", open:false,
+      title:"ペット",
+      heading:"ペットコーナー",
+      desc:"フードやおやつ、ペット用品、保険以外のペットサービスなど、大切な家族との暮らしを助けるものを紹介するコーナーです。準備中。",
+      merits:["定期便・まとめ買いのあるサービスを案内","原材料や対象年齢もあわせて確認"],
+      checks:["原材料と対象の年齢・体格","定期便の解約・スキップ方法","初回特典の条件"],
+      note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。"
+    },
+    {
+      id:"insurance", icon:"insurance", open:false,
+      title:"保険",
+      heading:"保険コーナー",
+      desc:"生命保険・医療保険・ペット保険などを、補償内容と保険料を比べて選ぶためのコーナーです。準備中。",
+      merits:["補償内容と保険料を並べて比べられる","無料相談のあるサービスも案内"],
+      checks:["補償の対象と対象外（免責・待機期間）","月々の保険料と更新時の保険料","今入っている保険との重なり"],
+      note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。契約前に必ず公式ページと約款をご確認ください。"
+    }
+  ];
+
+  /* ---- corner cards : one CTA per card ---- */
+  var grid = document.getElementById("cornerGrid");
+  CORNERS.forEach(function(c){
+    var card = document.createElement("article");
+    card.className = "corner";
+    var merits = c.merits.map(function(m){ return "<li>"+CHK+"<span>"+m+"</span></li>"; }).join("");
+    card.innerHTML =
+      '<div class="corner-top"><span class="ic">'+ICONS[c.icon]+'</span>' +
+      '<span class="status '+(c.open?"open":"soon")+'"><i></i>'+(c.open?"受付中":"準備中")+'</span></div>' +
+      "<h3>"+c.title+"</h3>" +
+      '<p class="desc">'+c.desc+"</p>" +
+      '<ul class="merits">'+merits+"</ul>" +
+      '<button type="button" class="card-btn primary" data-open-corner="'+c.id+'">' +
+        '<span>まとめページを見る</span><span class="arr" aria-hidden="true">→</span>' +
+      "</button>";
+    grid.appendChild(card);
+  });
+
+  /* ---- corner summary pages ---- */
+  var mainEl = document.querySelector("main");
+  var pageEl = document.getElementById("cornerPage");
+  var cpIcon = document.getElementById("cpIcon");
+  var cpTitle = document.getElementById("cpTitle");
+  var cpStatus = document.getElementById("cpStatus");
+  var cpDesc = document.getElementById("cpDesc");
+  var cpMerits = document.getElementById("cpMerits");
+  var cpChecks = document.getElementById("cpChecks");
+  var cpServices = document.getElementById("cpServices");
+  var cpNote = document.getElementById("cpNote");
+  var currentCorner = null;
+
+  function findCorner(id){
+    for (var i=0;i<CORNERS.length;i++){ if (CORNERS[i].id===id) return CORNERS[i]; }
+    return null;
+  }
+  function renderCorner(c){
+    cpIcon.innerHTML = ICONS[c.icon];
+    cpTitle.textContent = c.heading;
+    cpStatus.className = "status "+(c.open?"open":"soon");
+    cpStatus.innerHTML = "<i></i>"+(c.open ? "受付中" : "準備中");
+    cpDesc.textContent = c.desc;
+    cpMerits.innerHTML = c.merits.map(function(t){ return "<li>"+CHK+"<span>"+t+"</span></li>"; }).join("");
+    cpChecks.innerHTML = c.checks.map(function(t){ return "<li>"+CHK+"<span>"+t+"</span></li>"; }).join("");
+    cpServices.textContent = c.open
+      ? "紹介するサービスは現在選定中です。決まり次第、ここに各サービスの公式ページへのリンク（PR）を追加します。"
+      : "このコーナーは準備中です。紹介できるサービスが決まり次第、ここに追加します。";
+    cpNote.textContent = c.note;
+    document.title = c.heading + "｜みんなの窓口";
+  }
+  function showCorner(id, push){
+    var c = findCorner(id);
+    if (!c) return;
+    currentCorner = id;
+    renderCorner(c);
+    mainEl.hidden = true;
+    pageEl.hidden = false;
+    window.scrollTo(0,0);
+    if (push !== false){
+      try { history.pushState(null, "", "#corner-" + id); } catch(e){}
+    }
+    cpTitle.setAttribute("tabindex","-1");
+    cpTitle.focus({preventScroll:true});
+  }
+  function showMain(targetId, push){
+    if (pageEl.hidden) return;
+    currentCorner = null;
+    pageEl.hidden = true;
+    mainEl.hidden = false;
+    document.title = "みんなの窓口｜ジャンル不問のお得情報";
+    if (push !== false){
+      try { history.pushState(null, "", targetId ? "#" + targetId : "#top"); } catch(e){}
+    }
+    if (targetId){
+      var el = document.getElementById(targetId);
+      if (el) el.scrollIntoView();
+    } else {
+      window.scrollTo(0,0);
+    }
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-open-corner]") : null;
+    if (t){ showCorner(t.getAttribute("data-open-corner")); return; }
+    var b = e.target.closest ? e.target.closest("[data-back-corners]") : null;
+    if (b){ showMain("corners"); return; }
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a && !pageEl.hidden){
+      var id = a.getAttribute("href").slice(1);
+      if (id && document.getElementById(id)){
+        e.preventDefault();
+        showMain(id);
+      }
+    }
+  });
+  window.addEventListener("popstate", function(){
+    var m = /^#corner-(.+)$/.exec(location.hash || "");
+    if (m && findCorner(m[1])){ showCorner(m[1], false); }
+    else if (!pageEl.hidden){ showMain(null, false); }
+  });
+  (function(){
+    var m = /^#corner-(.+)$/.exec(location.hash || "");
+    if (m && findCorner(m[1])) showCorner(m[1], false);
+  })();
+
+  /* ---- mobile nav ---- */
+  var burger = document.getElementById("burger");
+  var mobileNav = document.getElementById("mobileNav");
+  var bOpen = document.getElementById("burgerOpen");
+  var bClose = document.getElementById("burgerClose");
+  burger.addEventListener("click", function(){
+    var open = mobileNav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    bOpen.style.display = open ? "none" : "block";
+    bClose.style.display = open ? "block" : "none";
+  });
+  mobileNav.addEventListener("click", function(e){
+    if (e.target.closest("a")){
+      mobileNav.classList.remove("open");
+      burger.setAttribute("aria-expanded","false");
+      bOpen.style.display = "block";
+      bClose.style.display = "none";
+    }
+  });
+})();
+</script>
+</body>
+</html>
