@@ -355,6 +355,19 @@ section[id],footer[id]{scroll-margin-top:80px}
   margin-top:14px;border:1px dashed var(--line-strong);border-radius:var(--radius);
   padding:18px 20px;font-size:14px;color:var(--ink-2);line-height:1.85;background:var(--bg-alt);
 }
+.cp-services-aff{margin-top:14px}
+.aff-item{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  box-shadow:var(--shadow-card);padding:20px;text-align:center;
+}
+.aff-pr{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-2);
+  border:1px solid var(--line-strong);border-radius:4px;padding:2px 8px;margin-bottom:14px;
+}
+.aff-banner{text-align:center}
+.aff-banner a{display:inline-block;max-width:100%;line-height:0}
+.aff-banner img{max-width:100%;height:auto}
+.aff-note{margin-top:12px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
 .cp-note{
   margin-top:28px;background:var(--note-bg);border-radius:var(--radius);padding:14px 18px;
   font-size:13px;color:var(--ink-2);line-height:1.8;
@@ -665,7 +678,7 @@ section[id],footer[id]{scroll-margin-top:80px}
     </div>
     <div class="cp-sec">
       <h3>紹介中のサービス</h3>
-      <p class="cp-empty" id="cpServices"></p>
+      <div id="cpServices"></div>
     </div>
     <p class="cp-note" id="cpNote"></p>
     <div class="cp-actions">
@@ -804,13 +817,14 @@ section[id],footer[id]{scroll-margin-top:80px}
       note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。契約前に必ず公式ページと約款をご確認ください。"
     },
     {
-      id:"deai", icon:"deai", open:false,
+      id:"deai", icon:"deai", open:true,
       title:"出会い・婚活",
       heading:"出会い・婚活コーナー",
-      desc:"マッチングアプリや結婚相談所など、新しい出会いを探すサービスを、料金プランや本人確認の仕組みも含めて紹介するコーナーです。準備中。",
+      desc:"マッチングアプリや結婚相談所など、新しい出会いを探すサービスを、料金プランや本人確認の仕組みも含めて紹介するコーナーです。",
       merits:["目的別（恋活・婚活）にサービスを案内","有料プランの料金もあわせて確認"],
       checks:["無料会員でできることと有料プランの違い","本人確認・年齢確認の仕組み","解約・退会の方法とタイミング"],
-      note:"このコーナーは準備中です。紹介できるサービスが決まり次第、このまとめページに追加します。サクラや業者への注意喚起もあわせて案内します。"
+      servicesHtml:'<div class="aff-item"><span class="aff-pr">PR</span><div class="aff-banner"><a href="https://px.a8.net/svt/ejp?a8mat=4BIXKQ+9R9U0A+1J1E+6DC69" rel="nofollow sponsored noopener" target="_blank"><img border="0" width="300" height="250" alt="出会い・婚活サービスの広告バナー" src="https://www24.a8.net/svt/bgt?aid=261223802590&wid=004&eno=01&mid=s00000007133001070000&mc=1" loading="lazy"></a><img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIXKQ+9R9U0A+1J1E+6DC69" alt=""></div><p class="aff-note">広告（PR）です。バナーを押すと、出会い・婚活サービスの公式ページへ移動します。料金・条件は公式ページでご確認ください。</p></div>',
+      note:"このコーナーは受付中です。紹介中のサービスは上のバナーから公式ページでご確認ください。料金・条件は必ず公式ページでご確認ください。サクラや業者への注意喚起もあわせてご確認ください。"
     },
     {
       id:"healthcare", icon:"healthcare", open:false,
@@ -875,9 +889,15 @@ section[id],footer[id]{scroll-margin-top:80px}
     cpDesc.textContent = c.desc;
     cpMerits.innerHTML = c.merits.map(function(t){ return "<li>"+CHK+"<span>"+t+"</span></li>"; }).join("");
     cpChecks.innerHTML = c.checks.map(function(t){ return "<li>"+CHK+"<span>"+t+"</span></li>"; }).join("");
-    cpServices.textContent = c.open
-      ? "紹介するサービスは現在選定中です。決まり次第、ここに各サービスの公式ページへのリンク（PR）を追加します。"
-      : "このコーナーは準備中です。紹介できるサービスが決まり次第、ここに追加します。";
+    if (c.servicesHtml) {
+      cpServices.className = "cp-services-aff";
+      cpServices.innerHTML = c.servicesHtml;
+    } else {
+      cpServices.className = "cp-empty";
+      cpServices.textContent = c.open
+        ? "紹介するサービスは現在選定中です。決まり次第、ここに各サービスの公式ページへのリンク（PR）を追加します。"
+        : "このコーナーは準備中です。紹介できるサービスが決まり次第、ここに追加します。";
+    }
     cpNote.textContent = c.note;
     document.title = c.heading + "｜みんなの窓口";
   }
